@@ -14,6 +14,7 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, "/home/inason/datapond-maintenance/datapond-build/src")
 sys.path.insert(0, "/home/inason/datapond-scratch/run-20261226b-fable/cipsoc/datapond-build/src")
 import datapond_build.publish as pub  # noqa: E402
 

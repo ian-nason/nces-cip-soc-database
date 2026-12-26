@@ -1,0 +1,14 @@
+publish_to_hf.py (datapond-build 5ea2387c40d65dde21bbd19f8104744bdf0ab3ad, 0.1.9 provenance gate) — 2026-12-26
+
+Provenance gate: builder tree clean at 6add7d1dbf6d8567f4a5d765c03daf2b235c3447 (branch main);
+artifact rebuilt at that commit (deterministic outputs: git status empty after rebuild).
+Reader checks before upload: python duckdb 1.5.1 OK; R duckdb 1.5.5 OK (12 base tables).
+
+data commit: bf9b421f9aeed0088e015f8d87fb03a63dc4a0f2
+card commit: 19ce20a62b09338d8bc47dafbad7ebedc17f58f7  (= verified release revision)
+Verified release 19ce20a62b09338d8bc47dafbad7ebedc17f58f7 of Nason/nces-cip-soc-database
+  (DICTIONARY.md [git-blob-sha1], README.md [git-blob-sha1],
+   nces_cip_soc.duckdb [lfs-sha256], release-manifest.json [git-blob-sha1])
+attach: https://huggingface.co/datasets/Nason/nces-cip-soc-database/resolve/19ce20a62b09338d8bc47dafbad7ebedc17f58f7/nces_cip_soc.duckdb
+nces_cip_soc.duckdb sha256 fa156d6b816a34a969351fdc5b558801377eb310483e4f2b07d3ad7568b838c2 (4,206,592 B)
+Card at released revision confirmed: viewer: false, license other/us-government-public-domain, pinned URLs.

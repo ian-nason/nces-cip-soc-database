@@ -47,7 +47,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "tools"))
 
+# datapond-build from git main; the release of 2026-12-26 built from a clean clone at
+# 5ea2387 (0.1.9). Fall back to the shared maintenance checkout when the run-scratch
+# clone is gone (sys.path tolerates missing entries).
 DATAPOND_BUILD_SRC = "/home/inason/datapond-scratch/run-20261226b-fable/cipsoc/datapond-build/src"
+sys.path.insert(0, "/home/inason/datapond-maintenance/datapond-build/src")
 sys.path.insert(0, DATAPOND_BUILD_SRC)
 
 from xlsx_stream import iter_sheet, list_sheets  # noqa: E402

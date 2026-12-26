@@ -1,0 +1,6 @@
+{
+  "command": "python3 -P build_database.py (sources: locked nces.ed.gov workbook, locks/source-lock.json)",
+  "environment": "python 3.12.3, duckdb 1.5.1, Linux x86_64",
+  "built_at": "2026-12-26T19:58:57Z",
+  "datapond_build_commit": "5ea2387c40d65dde21bbd19f8104744bdf0ab3ad"
+}

@@ -1,0 +1,138 @@
+{
+  "attach_file": "nces_cip_soc.duckdb",
+  "build": {
+    "built_at": "2026-12-26T19:58:57Z",
+    "command": "python3 -P build_database.py (sources: locked nces.ed.gov workbook, locks/source-lock.json)",
+    "datapond_build_commit": "5ea2387c40d65dde21bbd19f8104744bdf0ab3ad",
+    "environment": "python 3.12.3, duckdb 1.5.1, Linux x86_64",
+    "git_commit": "6add7d1dbf6d8567f4a5d765c03daf2b235c3447",
+    "git_remote": "git@github.com:ian-nason/nces-cip-soc-database.git",
+    "tree_state": "clean"
+  },
+  "coverage": {
+    "data_date_range": "CIP 2020 x SOC 2018 classifications (workbook published 2020-04-30)"
+  },
+  "dataset_id": "nces-cip-soc",
+  "dictionary_file": "DICTIONARY.md",
+  "files": [
+    {
+      "bytes": 4206592,
+      "name": "nces_cip_soc.duckdb",
+      "role": "database",
+      "sha256": "fa156d6b816a34a969351fdc5b558801377eb310483e4f2b07d3ad7568b838c2"
+    },
+    {
+      "bytes": 9932,
+      "name": "DICTIONARY.md",
+      "role": "dictionary",
+      "sha256": "941aafa70f42254f9306a7e7da25a97fd7440e617d1c73e16eda306554a08d51"
+    }
+  ],
+  "hf_repo": "Nason/nces-cip-soc-database",
+  "manifest_version": 2,
+  "publication": {
+    "command": "publish_to_hf.py",
+    "environment": "python 3.12.3, duckdb 1.5.1, Linux x86_64",
+    "git_commit": "6add7d1dbf6d8567f4a5d765c03daf2b235c3447",
+    "published_at": "2026-12-26T19:59:40Z"
+  },
+  "reader_checks": {
+    "python": {
+      "base_tables": 12,
+      "duckdb": "1.5.1",
+      "first_table": "added_matches",
+      "first_table_rows": 1007
+    },
+    "r": {
+      "base_tables": 12,
+      "duckdb": "1.5.5",
+      "first_table": "added_matches",
+      "first_table_rows": 1007,
+      "rscript": "/home/inason/miniconda3/envs/datapond-r/bin/Rscript"
+    }
+  },
+  "rights": {
+    "license": "other",
+    "license_link": "https://nces.ed.gov/ipeds/cipcode/FAQ.aspx?y=56",
+    "license_name": "us-government-public-domain"
+  },
+  "schema": {
+    "table_rows": {
+      "added_matches": 1007,
+      "cip_soc": 6097,
+      "file_guide": 7,
+      "new_cip": 1076,
+      "new_soc": 415,
+      "occupations": 687,
+      "pairs": 5723,
+      "programs": 1948,
+      "soc_cip": 6093,
+      "sources": 2,
+      "unmatched_cip": 194,
+      "unmatched_soc": 180
+    },
+    "tables": 12,
+    "technical_tables_excluded": [
+      "_columns",
+      "_metadata"
+    ],
+    "total_rows": 23429,
+    "views": [
+      "pairs_mutual"
+    ]
+  },
+  "sources": {
+    "access_note": "Workbook served HTTP 200 to a plain client on 2026-12-26; size matched Content-Length exactly; sha256 and bytes equal the codex-audit-20261226 record byte for byte (no superseding edition observed: Last-Modified and ETag unchanged since the audited fetch).",
+    "coverage": {
+      "data_date_range": "CIP 2020 x SOC 2018 classifications (workbook published 2020-04-30)"
+    },
+    "dataset_page": "https://nces.ed.gov/ipeds/cipcode/FAQ.aspx?y=56",
+    "documentation": [
+      {
+        "bytes": 63885,
+        "file": "FAQ_y56.html",
+        "retrieved_utc": "2026-12-26T19:44:14+00:00",
+        "role": "method page (CIP-SOC crosswalk FAQ); dynamic HTML, hash not stable across fetches",
+        "sha256_this_fetch": "1958078e92c90f4ac50d71c01c0c9df4fef93ba8590b7b2e2430743166077d48",
+        "url": "https://nces.ed.gov/ipeds/cipcode/FAQ.aspx?y=56"
+      }
+    ],
+    "edition": "NCES CIP 2020 - SOC 2018 crosswalk workbook, published 2020-04-30 (Last-Modified 2020-04-30T18:08:23Z); all eight worksheets",
+    "lock": {
+      "derived_from": {
+        "note": "downloaded directly from nces.ed.gov by run-20261226b-fable lane cipsoc on 2026-12-26; HTTP 200 to a plain client; size matched Content-Length exactly; sha256 and bytes equal the codex-audit-20261226 source-tests.json record (key 'cip') byte for byte"
+      },
+      "file_count": 1,
+      "path": "locks/source-lock.json",
+      "total_bytes": 428901
+    },
+    "source_files": [
+      {
+        "bytes": 428901,
+        "etag": "\"e9bbba561a1fd61:0\"",
+        "file": "CIP2020_SOC2018_Crosswalk.xlsx",
+        "last_modified": "Thu, 30 Apr 2020 18:08:23 GMT",
+        "retrieved_utc": "2026-12-26T19:44:12+00:00",
+        "sha256": "ba3d59a191b9d977a5c457a66b9348c4f2f7963aafacf72c0b80113b46bf0ab8",
+        "url": "https://nces.ed.gov/ipeds/cipcode/Files/CIP2020_SOC2018_Crosswalk.xlsx"
+      }
+    ]
+  },
+  "verified": {
+    "data_revision": "bf9b421f9aeed0088e015f8d87fb03a63dc4a0f2",
+    "methods": {
+      "DICTIONARY.md": "git-blob-sha1",
+      "README.md": "git-blob-sha1",
+      "nces_cip_soc.duckdb": "lfs-sha256",
+      "release-manifest.json": "git-blob-sha1"
+    },
+    "revision": "19ce20a62b09338d8bc47dafbad7ebedc17f58f7",
+    "urls": {
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/nces-cip-soc-database/resolve/19ce20a62b09338d8bc47dafbad7ebedc17f58f7/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/nces-cip-soc-database/resolve/19ce20a62b09338d8bc47dafbad7ebedc17f58f7/README.md",
+      "nces_cip_soc.duckdb": "https://huggingface.co/datasets/Nason/nces-cip-soc-database/resolve/19ce20a62b09338d8bc47dafbad7ebedc17f58f7/nces_cip_soc.duckdb",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/nces-cip-soc-database/resolve/19ce20a62b09338d8bc47dafbad7ebedc17f58f7/release-manifest.json"
+    },
+    "verified_at": "2026-12-26T19:59:47Z"
+  }
+}
