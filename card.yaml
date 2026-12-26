@@ -1,0 +1,67 @@
+repo: Nason/nces-cip-soc-database
+file: nces_cip_soc.duckdb
+dataset_id: nces-cip-soc
+pretty_name: NCES CIP 2020 x SOC 2018 program-to-occupation crosswalk
+license: other
+license_name: us-government-public-domain
+license_link: https://nces.ed.gov/ipeds/cipcode/FAQ.aspx?y=56
+tags: [nces, ipeds, cip, soc, bls, crosswalk, education, occupations, degrees, workforce, public-data, duckdb]
+size_category: 10K<n<100K
+alias: db
+intro: |
+  The National Center for Education Statistics **CIP 2020 to SOC 2018
+  crosswalk** as one queryable DuckDB. The Classification of Instructional
+  Programs (CIP 2020, NCES) describes academic programs; the Standard
+  Occupational Classification (SOC 2018, BLS/OMB) describes jobs. This bridge
+  connects IPEDS completions, College Scorecard fields of study, O*NET and
+  DOL filing data by code, without employer matching.
+
+  All eight worksheets of the official workbook are preserved verbatim at
+  their native grain (`file_guide`, `cip_soc`, `soc_cip`, `new_cip`,
+  `new_soc`, `added_matches`, `unmatched_cip`, `unmatched_soc`), with codes
+  as TEXT (leading zeros kept) and both version labels in every column name.
+  Program and occupation titles are NCES/BLS titles taken verbatim from the
+  workbook.
+
+  Three derived relations are added: `pairs` (the 5,723 distinct real
+  CIP6 x SOC pairs with per-direction evidence flags), `programs` (1,948
+  matched six-digit programs) and `occupations` (687 matched occupations),
+  plus the conservative `pairs_mutual` view (5,719 pairs attested in both
+  directional listings).
+
+  **Caveats:** the two directional listings are NOT symmetric — the SOC-to-CIP
+  sheet omits four pairs present in CIP-to-SOC (CIP `03.0204` with SOC
+  `11-9199`, `19-3011`, `19-4061`, `25-1063`); that one-sidedness is
+  preserved, never repaired. Unmatched codes use the workbook's sentinels
+  (CIP `99.9999` / SOC `99-9999`, titled `NO MATCH`): a sentinel is never a
+  real program or occupation, and the derived tables exclude it. The
+  crosswalk asserts plausible training-to-work links between
+  classifications, not observed worker flows: never infer an individual
+  worker's degree from an occupation (or vice versa), and never repeat a
+  filing, completion or wage observation once per matched pair — aggregate
+  first, then test membership. SOC vintages differ across datasets
+  (O*NET-SOC 2019 extends SOC 2018 with `.NN` suffixes; DOL filing codes mix
+  vintages): validate code formats and audit unmatched codes before
+  interpreting coverage. The four-digit CIP prefix (`programs.cip4`) is a
+  broader grouping, not a program.
+quick_start_sql: |
+  -- Which occupations does a degree field map to, and is each link mutual?
+  SELECT p.cip2020_code, p.cip2020_title, p.soc2018_code, p.soc2018_title,
+         p.in_reverse AS mutual
+  FROM pairs p
+  WHERE p.cip2020_code LIKE '11.07%'   -- Computer Science
+  ORDER BY p.cip2020_code, p.soc2018_code;
+footer: |
+  **Source:** U.S. Department of Education, National Center for Education
+  Statistics, IPEDS CIP 2020 resources: CIP2020-SOC2018 crosswalk workbook
+  (https://nces.ed.gov/ipeds/cipcode/Files/CIP2020_SOC2018_Crosswalk.xlsx,
+  published 2020-04-30; method at
+  https://nces.ed.gov/ipeds/cipcode/FAQ.aspx?y=56), verified byte-for-byte
+  against the hash lock in the build repository (SHA-256
+  ba3d59a191b9d977a5c457a66b9348c4f2f7963aafacf72c0b80113b46bf0ab8,
+  428,901 bytes). CIP titles are NCES titles and SOC titles are BLS/OMB
+  titles, reproduced verbatim from the workbook. US government work (public
+  domain); this dataset is not endorsed by NCES or BLS.
+
+  Build pipeline, hash lock, QA gates, tests and membership examples:
+  https://github.com/ian-nason/nces-cip-soc-database

@@ -1,0 +1,41 @@
+{
+  "cip4": 415,
+  "cip6": 1948,
+  "controls_source": "codex-audit-20261226 joins.json key 'cip' (dated controls; workbook hash-locked to the audited edition)",
+  "forward_only_pairs": [
+    [
+      "03.0204",
+      "11-9199"
+    ],
+    [
+      "03.0204",
+      "19-3011"
+    ],
+    [
+      "03.0204",
+      "19-4061"
+    ],
+    [
+      "03.0204",
+      "25-1063"
+    ]
+  ],
+  "gates": {
+    "failures": 0
+  },
+  "mutual_pairs": 5719,
+  "one_cip_to_many": 1516,
+  "one_soc_to_many": 476,
+  "pairs": 5723,
+  "sheet_rows": {
+    "added_matches": 1007,
+    "cip_soc": 6097,
+    "file_guide": 7,
+    "new_cip": 1076,
+    "new_soc": 415,
+    "soc_cip": 6093,
+    "unmatched_cip": 194,
+    "unmatched_soc": 180
+  },
+  "soc": 687
+}

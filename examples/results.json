@@ -1,0 +1,657 @@
+{
+  "crosswalk_db": "/home/inason/datapond-maintenance/nces-cip-soc-database/data/nces_cip_soc.duckdb",
+  "controls": {
+    "lca": {
+      "rows": 553859,
+      "rows_matched": 549513,
+      "codes_matched": 780,
+      "codes": 880
+    },
+    "onet": {
+      "rows": 1016,
+      "rows_matched": 825,
+      "distinct_soc": 687
+    },
+    "source": "codex-audit-20261226 joins.json keys dol-visas / onet"
+  },
+  "lca_membership": {
+    "attached": "https://huggingface.co/datasets/Nason/dol-visas-database/resolve/5b96f242765dd923c4f82e9c407956fc6bc5e1ed/dol_visas.duckdb",
+    "all_pairs": {
+      "sql": "with src as(select soc_code, count(*) n from base.lca where fiscal_year=2026 group by 1) select sum(n),sum(n) filter(where soc is not null),count(soc),count(*) from src left join occupations on regexp_full_match(soc_code,'[0-9]{2}-[0-9]{4}([.][0-9]{2})?') and left(soc_code,7)=soc",
+      "fy2026_lca_rows": 553859,
+      "rows_covered": 549513,
+      "distinct_soc_codes": 880,
+      "codes_covered": 780
+    },
+    "mutual_pairs": {
+      "sql": "with src as(select soc_code, count(*) n from base.lca where fiscal_year=2026 group by 1) select sum(n),sum(n) filter(where soc is not null),count(soc),count(*) from src left join occupations_mutual on regexp_full_match(soc_code,'[0-9]{2}-[0-9]{4}([.][0-9]{2})?') and left(soc_code,7)=soc",
+      "fy2026_lca_rows": 553859,
+      "rows_covered": 549513,
+      "distinct_soc_codes": 880,
+      "codes_covered": 780
+    },
+    "unmatched_codes": [
+      {
+        "soc_code": "41-9031.00",
+        "fy2026_rows": 2668,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1295.00",
+        "fy2026_rows": 300,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1132.00",
+        "fy2026_rows": 231,
+        "format_valid": true
+      },
+      {
+        "soc_code": "17-2144.00",
+        "fy2026_rows": 205,
+        "format_valid": true
+      },
+      {
+        "soc_code": "17-2074.00",
+        "fy2026_rows": 183,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1296.00",
+        "fy2026_rows": 134,
+        "format_valid": true
+      },
+      {
+        "soc_code": "17-2053.00",
+        "fy2026_rows": 77,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1217.00",
+        "fy2026_rows": 73,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1133.00",
+        "fy2026_rows": 32,
+        "format_valid": true
+      },
+      {
+        "soc_code": "17-2143.00",
+        "fy2026_rows": 26,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1293.00",
+        "fy2026_rows": 23,
+        "format_valid": true
+      },
+      {
+        "soc_code": "17-2076.00",
+        "fy2026_rows": 22,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1218.00",
+        "fy2026_rows": 21,
+        "format_valid": true
+      },
+      {
+        "soc_code": "41-9031",
+        "fy2026_rows": 19,
+        "format_valid": true
+      },
+      {
+        "soc_code": "51-9199.00",
+        "fy2026_rows": 19,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1121.00",
+        "fy2026_rows": 18,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1295",
+        "fy2026_rows": 18,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1297.00",
+        "fy2026_rows": 18,
+        "format_valid": true
+      },
+      {
+        "soc_code": "17-2144",
+        "fy2026_rows": 16,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1199.09",
+        "fy2026_rows": 11,
+        "format_valid": true
+      },
+      {
+        "soc_code": "53-6051.00",
+        "fy2026_rows": 11,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1199.00",
+        "fy2026_rows": 10,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1296",
+        "fy2026_rows": 10,
+        "format_valid": true
+      },
+      {
+        "soc_code": "17-2074",
+        "fy2026_rows": 10,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1247.00",
+        "fy2026_rows": 8,
+        "format_valid": true
+      },
+      {
+        "soc_code": "17-2052.00",
+        "fy2026_rows": 8,
+        "format_valid": true
+      },
+      {
+        "soc_code": "17-2073.00",
+        "fy2026_rows": 8,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1131.00",
+        "fy2026_rows": 7,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1141.00",
+        "fy2026_rows": 7,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1199.01",
+        "fy2026_rows": 7,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1294.00",
+        "fy2026_rows": 6,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1248.00",
+        "fy2026_rows": 5,
+        "format_valid": true
+      },
+      {
+        "soc_code": "17-2076",
+        "fy2026_rows": 5,
+        "format_valid": true
+      },
+      {
+        "soc_code": "27-4099.00",
+        "fy2026_rows": 5,
+        "format_valid": true
+      },
+      {
+        "soc_code": "43-3099.00",
+        "fy2026_rows": 5,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1121",
+        "fy2026_rows": 4,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1132",
+        "fy2026_rows": 4,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1199.02",
+        "fy2026_rows": 4,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1217",
+        "fy2026_rows": 4,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1252.00 - Software Developers",
+        "fy2026_rows": 4,
+        "format_valid": false
+      },
+      {
+        "soc_code": "17-2053",
+        "fy2026_rows": 4,
+        "format_valid": true
+      },
+      {
+        "soc_code": "25-3041.00",
+        "fy2026_rows": 4,
+        "format_valid": true
+      },
+      {
+        "soc_code": "43-9199.00",
+        "fy2026_rows": 4,
+        "format_valid": true
+      },
+      {
+        "soc_code": "45-2099.00",
+        "fy2026_rows": 4,
+        "format_valid": true
+      },
+      {
+        "soc_code": "51-9111.00",
+        "fy2026_rows": 4,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1142.00",
+        "fy2026_rows": 3,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1199.08",
+        "fy2026_rows": 3,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1247",
+        "fy2026_rows": 3,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1297",
+        "fy2026_rows": 3,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1298.00",
+        "fy2026_rows": 3,
+        "format_valid": true
+      },
+      {
+        "soc_code": "17-2063.00",
+        "fy2026_rows": 3,
+        "format_valid": true
+      },
+      {
+        "soc_code": "20-1021",
+        "fy2026_rows": 3,
+        "format_valid": true
+      },
+      {
+        "soc_code": "51-9198.00",
+        "fy2026_rows": 3,
+        "format_valid": true
+      },
+      {
+        "soc_code": "53-6051.01",
+        "fy2026_rows": 3,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1294",
+        "fy2026_rows": 2,
+        "format_valid": true
+      },
+      {
+        "soc_code": "17-2073",
+        "fy2026_rows": 2,
+        "format_valid": true
+      },
+      {
+        "soc_code": "17-2075",
+        "fy2026_rows": 2,
+        "format_valid": true
+      },
+      {
+        "soc_code": "17-2075.00",
+        "fy2026_rows": 2,
+        "format_valid": true
+      },
+      {
+        "soc_code": "39-9099.00",
+        "fy2026_rows": 2,
+        "format_valid": true
+      },
+      {
+        "soc_code": "47-4099.00",
+        "fy2026_rows": 2,
+        "format_valid": true
+      },
+      {
+        "soc_code": "51-6099.00",
+        "fy2026_rows": 2,
+        "format_valid": true
+      },
+      {
+        "soc_code": "12-1252.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "12-2051",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "12-2051.01",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "12-5021.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "13-1161.0",
+        "fy2026_rows": 1,
+        "format_valid": false
+      },
+      {
+        "soc_code": "15-1022.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1111.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1143.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1152.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1199.07",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1199.10",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-1212 .00",
+        "fy2026_rows": 1,
+        "format_valid": false
+      },
+      {
+        "soc_code": "15-1252 - Software Developers",
+        "fy2026_rows": 1,
+        "format_valid": false
+      },
+      {
+        "soc_code": "15-1525",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "15-3021",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "17-1241.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "17-2051.00 \u2013",
+        "fy2026_rows": 1,
+        "format_valid": false
+      },
+      {
+        "soc_code": "17-2052",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "17-2062.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "17-2144.0",
+        "fy2026_rows": 1,
+        "format_valid": false
+      },
+      {
+        "soc_code": "17-2199-05",
+        "fy2026_rows": 1,
+        "format_valid": false
+      },
+      {
+        "soc_code": "17-2199.05 - Mechatronics Engineers",
+        "fy2026_rows": 1,
+        "format_valid": false
+      },
+      {
+        "soc_code": "19-2051.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "25-1145",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "25-3031.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "29-1063.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "35-9031.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "37-2019.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "39-3091.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "40-9031",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "41-2031.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "43-3021.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "43-5071.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "45-2041.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "51-2099.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "51-4193.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "51-8099.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "53-7062.00",
+        "fy2026_rows": 1,
+        "format_valid": true
+      },
+      {
+        "soc_code": "541618",
+        "fy2026_rows": 1,
+        "format_valid": false
+      }
+    ],
+    "unmatched_code_count": 100,
+    "unmatched_row_total": 4346
+  },
+  "onet_membership": {
+    "attached": "https://huggingface.co/datasets/Nason/onet-database/resolve/59b76cfb8d16bc75c8089097329fa7cd3c145b1c/onet.duckdb",
+    "all_pairs": {
+      "sql": "select count(*),count(soc),count(distinct soc) from base.occupation_data left join occupations on left(onet_soc_code,7)=soc",
+      "occupation_rows": 1016,
+      "rows_covered": 825,
+      "distinct_soc_covered": 687
+    },
+    "mutual_pairs": {
+      "sql": "select count(*),count(soc),count(distinct soc) from base.occupation_data left join occupations_mutual on left(onet_soc_code,7)=soc",
+      "occupation_rows": 1016,
+      "rows_covered": 825,
+      "distinct_soc_covered": 687
+    },
+    "unmatched_rows": 191,
+    "unmatched_sample": [
+      {
+        "onet_soc_code": "13-1074.00",
+        "title": "Farm Labor Contractors"
+      },
+      {
+        "onet_soc_code": "25-3031.00",
+        "title": "Substitute Teachers, Short-Term"
+      },
+      {
+        "onet_soc_code": "25-3041.00",
+        "title": "Tutors"
+      },
+      {
+        "onet_soc_code": "27-1023.00",
+        "title": "Floral Designers"
+      },
+      {
+        "onet_soc_code": "27-2023.00",
+        "title": "Umpires, Referees, and Other Sports Officials"
+      },
+      {
+        "onet_soc_code": "27-4099.00",
+        "title": "Media and Communication Equipment Workers, All Other"
+      },
+      {
+        "onet_soc_code": "31-1132.00",
+        "title": "Orderlies"
+      },
+      {
+        "onet_soc_code": "31-9095.00",
+        "title": "Pharmacy Aides"
+      },
+      {
+        "onet_soc_code": "33-3041.00",
+        "title": "Parking Enforcement Workers"
+      },
+      {
+        "onet_soc_code": "33-9011.00",
+        "title": "Animal Control Workers"
+      },
+      {
+        "onet_soc_code": "33-9091.00",
+        "title": "Crossing Guards and Flaggers"
+      },
+      {
+        "onet_soc_code": "33-9093.00",
+        "title": "Transportation Security Screeners"
+      },
+      {
+        "onet_soc_code": "33-9094.00",
+        "title": "School Bus Monitors"
+      },
+      {
+        "onet_soc_code": "33-9099.00",
+        "title": "Protective Service Workers, All Other"
+      },
+      {
+        "onet_soc_code": "33-9099.02",
+        "title": "Retail Loss Prevention Specialists"
+      },
+      {
+        "onet_soc_code": "35-2011.00",
+        "title": "Cooks, Fast Food"
+      },
+      {
+        "onet_soc_code": "35-2015.00",
+        "title": "Cooks, Short Order"
+      },
+      {
+        "onet_soc_code": "35-2021.00",
+        "title": "Food Preparation Workers"
+      },
+      {
+        "onet_soc_code": "35-3023.00",
+        "title": "Fast Food and Counter Workers"
+      },
+      {
+        "onet_soc_code": "35-3023.01",
+        "title": "Baristas"
+      },
+      {
+        "onet_soc_code": "35-3031.00",
+        "title": "Waiters and Waitresses"
+      },
+      {
+        "onet_soc_code": "35-3041.00",
+        "title": "Food Servers, Nonrestaurant"
+      },
+      {
+        "onet_soc_code": "35-9011.00",
+        "title": "Dining Room and Cafeteria Attendants and Bartender Helpers"
+      },
+      {
+        "onet_soc_code": "35-9021.00",
+        "title": "Dishwashers"
+      },
+      {
+        "onet_soc_code": "35-9031.00",
+        "title": "Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop"
+      }
+    ]
+  },
+  "controls_matched": true
+}

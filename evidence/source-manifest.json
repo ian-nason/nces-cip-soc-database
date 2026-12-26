@@ -1,0 +1,37 @@
+{
+  "edition": "NCES CIP 2020 - SOC 2018 crosswalk workbook, published 2020-04-30 (Last-Modified 2020-04-30T18:08:23Z); all eight worksheets",
+  "dataset_page": "https://nces.ed.gov/ipeds/cipcode/FAQ.aspx?y=56",
+  "access_note": "Workbook served HTTP 200 to a plain client on 2026-12-26; size matched Content-Length exactly; sha256 and bytes equal the codex-audit-20261226 record byte for byte (no superseding edition observed: Last-Modified and ETag unchanged since the audited fetch).",
+  "lock": {
+    "path": "locks/source-lock.json",
+    "derived_from": {
+      "note": "downloaded directly from nces.ed.gov by run-20261226b-fable lane cipsoc on 2026-12-26; HTTP 200 to a plain client; size matched Content-Length exactly; sha256 and bytes equal the codex-audit-20261226 source-tests.json record (key 'cip') byte for byte"
+    },
+    "file_count": 1,
+    "total_bytes": 428901
+  },
+  "source_files": [
+    {
+      "file": "CIP2020_SOC2018_Crosswalk.xlsx",
+      "url": "https://nces.ed.gov/ipeds/cipcode/Files/CIP2020_SOC2018_Crosswalk.xlsx",
+      "sha256": "ba3d59a191b9d977a5c457a66b9348c4f2f7963aafacf72c0b80113b46bf0ab8",
+      "bytes": 428901,
+      "retrieved_utc": "2026-12-26T19:44:12+00:00",
+      "etag": "\"e9bbba561a1fd61:0\"",
+      "last_modified": "Thu, 30 Apr 2020 18:08:23 GMT"
+    }
+  ],
+  "documentation": [
+    {
+      "file": "FAQ_y56.html",
+      "url": "https://nces.ed.gov/ipeds/cipcode/FAQ.aspx?y=56",
+      "role": "method page (CIP-SOC crosswalk FAQ); dynamic HTML, hash not stable across fetches",
+      "sha256_this_fetch": "1958078e92c90f4ac50d71c01c0c9df4fef93ba8590b7b2e2430743166077d48",
+      "bytes": 63885,
+      "retrieved_utc": "2026-12-26T19:44:14+00:00"
+    }
+  ],
+  "coverage": {
+    "data_date_range": "CIP 2020 x SOC 2018 classifications (workbook published 2020-04-30)"
+  }
+}
