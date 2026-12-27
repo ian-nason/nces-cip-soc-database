@@ -33,7 +33,7 @@ Invariants enforced at build time (fail closed) and again in `tests/`:
 - the published one-sidedness is preserved: exactly four forward-only pairs
   (CIP `03.0204` x SOC `11-9199`, `19-3011`, `19-4061`, `25-1063`), zero
   reverse-only pairs — never symmetrized;
-- dated controls (codex-audit-20261226): all sheet row counts, 5,723 pairs,
+- dated controls for this workbook edition: all sheet row counts, 5,723 pairs,
   1,948 CIP6, 687 SOC, 415 CIP4, 1,516 one-CIP-to-many, 476 one-SOC-to-many.
 
 ## Build and test

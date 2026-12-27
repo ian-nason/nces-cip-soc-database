@@ -6,7 +6,7 @@
   SHA-256 `ba3d59a1...`), all eight worksheets verbatim, plus derived
   `pairs` / `programs` / `occupations` tables and the conservative
   `pairs_mutual` view.
-- 34 build gates against the codex-audit-20261226 dated controls (all
+- 34 build gates against dated controls for this edition (all
   sheet row counts, 5,723 distinct real pairs, 1,948 CIP6 / 687 SOC /
   415 CIP4, 1,516 one-CIP-to-many, 476 one-SOC-to-many, exactly the four
   published forward-only pairs preserved), independent openpyxl
