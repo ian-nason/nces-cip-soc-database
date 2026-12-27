@@ -38,13 +38,18 @@ Invariants enforced at build time (fail closed) and again in `tests/`:
 
 ## Build and test
 
+Dependencies are pinned in `pyproject.toml` and `uv.lock`, including the shared
+[`datapond-build`](https://github.com/datapond-db/datapond-build) library.
+
 ```bash
-# 1) fetch the workbook into an empty raw dir and verify it against locks/source-lock.json
-python3 -P build_database.py --raw-dir <RAW_DIR>   # writes data/nces_cip_soc.duckdb + DICTIONARY.md
-python3 -m pytest tests/ -q                        # pre-promotion gates on the artifact
-python3 -P examples/run_examples.py                # tested membership examples (network)
-python3 -P tools/make_source_manifest.py
-python3 -P publish_to_hf.py                        # datapond-build publish_release (needs HF_TOKEN)
+uv sync --locked
+# fetch the workbook into raw/; the build verifies it against locks/source-lock.json
+curl -fL --create-dirs -o raw/CIP2020_SOC2018_Crosswalk.xlsx https://nces.ed.gov/ipeds/cipcode/Files/CIP2020_SOC2018_Crosswalk.xlsx
+uv run python build_database.py              # writes data/nces_cip_soc.duckdb + DICTIONARY.md
+uv run pytest -q                             # checks on the built database
+uv run python examples/run_examples.py       # membership examples (reads Hugging Face)
+uv run python tools/make_source_manifest.py
+uv run python publish_to_hf.py               # needs HF_TOKEN
 ```
 
 ## Examples (tested, committed in `examples/results.json`)

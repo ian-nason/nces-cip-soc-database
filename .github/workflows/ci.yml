@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Clean install of the pinned dependencies
+        run: uv sync --locked
+      - name: Published database, by revision and hash
+        run: |
+          mkdir -p data
+          curl -fsSL -o data/nces_cip_soc.duckdb https://huggingface.co/datasets/Nason/nces-cip-soc-database/resolve/c8c44963ca870cc0b3901ca16583137840b9f68f/nces_cip_soc.duckdb
+          echo "fa156d6b816a34a969351fdc5b558801377eb310483e4f2b07d3ad7568b838c2  data/nces_cip_soc.duckdb" | sha256sum -c
+      - run: uv run pytest -q
+
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        threads: [1, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "duckdb>=1.5,<1.6"
+      - name: Run every example in a fresh session and compare with the expected results
+        run: python examples/run_examples.py --threads ${{ matrix.threads }}

@@ -2,8 +2,7 @@
 
 Runs against the built artifact (data/nces_cip_soc.duckdb), independently of
 the build process: row-count, uniqueness, sentinel and one-sidedness gates,
-plus the committed example results against their dated controls
-(codex-audit-20261226 joins.json).
+plus the committed example results against their dated controls.
 """
 from __future__ import annotations
 

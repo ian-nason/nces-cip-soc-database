@@ -1,5 +1,5 @@
 {
-  "crosswalk_db": "/home/inason/datapond-maintenance/nces-cip-soc-database/data/nces_cip_soc.duckdb",
+  "crosswalk_db": "https://huggingface.co/datasets/Nason/nces-cip-soc-database/resolve/c8c44963ca870cc0b3901ca16583137840b9f68f/nces_cip_soc.duckdb",
   "controls": {
     "lca": {
       "rows": 553859,
@@ -11,8 +11,7 @@
       "rows": 1016,
       "rows_matched": 825,
       "distinct_soc": 687
-    },
-    "source": "codex-audit-20261226 joins.json keys dol-visas / onet"
+    }
   },
   "lca_membership": {
     "attached": "https://huggingface.co/datasets/Nason/dol-visas-database/resolve/5b96f242765dd923c4f82e9c407956fc6bc5e1ed/dol_visas.duckdb",

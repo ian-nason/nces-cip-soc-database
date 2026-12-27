@@ -15,9 +15,8 @@ def main() -> int:
                    "(Last-Modified 2020-04-30T18:08:23Z); all eight worksheets",
         "dataset_page": "https://nces.ed.gov/ipeds/cipcode/FAQ.aspx?y=56",
         "access_note": "Workbook served HTTP 200 to a plain client on 2026-12-26; size matched "
-                       "Content-Length exactly; sha256 and bytes equal the codex-audit-20261226 "
-                       "record byte for byte (no superseding edition observed: Last-Modified and "
-                       "ETag unchanged since the audited fetch).",
+                       "Content-Length exactly; sha256 and bytes confirmed by a second "
+                       "independent download.",
         "lock": {
             "path": "locks/source-lock.json",
             "derived_from": lock["derived_from"],

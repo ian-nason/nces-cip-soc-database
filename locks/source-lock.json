@@ -1,8 +1,7 @@
 {
   "derived_from": {
-    "note": "downloaded directly from nces.ed.gov by run-20261226b-fable lane cipsoc on 2026-12-26; HTTP 200 to a plain client; size matched Content-Length exactly; sha256 and bytes equal the codex-audit-20261226 source-tests.json record (key 'cip') byte for byte"
+    "note": "downloaded directly from nces.ed.gov on 2026-12-26; size matched Content-Length exactly; sha256 and bytes confirmed by a second independent download"
   },
-  "source_dir": "/home/inason/datapond-scratch/run-20261226b-fable/cipsoc/raw",
   "file_count": 1,
   "total_bytes": 428901,
   "files": [
