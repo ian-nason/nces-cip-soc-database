@@ -14,9 +14,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/home/inason/datapond-maintenance/datapond-build/src")
-sys.path.insert(0, "/home/inason/datapond-scratch/run-20261226b-fable/cipsoc/datapond-build/src")
-import datapond_build.publish as pub  # noqa: E402
+import datapond_build.publish as pub
 
 
 def main() -> int:
@@ -33,7 +31,6 @@ def main() -> int:
         build=build_receipt,
         changelog_path=here / "CHANGELOG.md",
         manifest_out=here / "data" / "release-manifest.json",
-        rscript="/home/inason/miniconda3/envs/datapond-r/bin/Rscript",
         builder_dir=here,
     )
     print(f"verified revision: {result.revision}")

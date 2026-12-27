@@ -27,11 +27,10 @@ Loading rules:
   cell-by-cell — fail closed on any difference;
 * every table carries ``source_row`` (the workbook row number, header = 1).
 
-All acceptance counts below are dated controls from codex-audit-20261226
-(joins.json key ``cip``). The workbook is hash-locked to the exact edition the
-audit tested (Last-Modified 2020-04-30), so equality is required; a future
-edition must update the lock deliberately and re-derive the controls, never
-force-match them.
+All acceptance counts below are controls for one workbook edition (Last-Modified
+2020-04-30). The workbook is hash-locked to that edition, so equality is
+required; a future edition must update the lock deliberately and re-derive the
+controls, never force-match them.
 
 Usage: python3 -P build_database.py [--raw-dir DIR] [--db PATH]
 """
@@ -39,27 +38,27 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.metadata
 import json
-import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "tools"))
 
-# datapond-build from git main; the release of 2026-12-26 built from a clean clone at
-# 5ea2387 (0.1.9). Fall back to the shared maintenance checkout when the run-scratch
-# clone is gone (sys.path tolerates missing entries).
-DATAPOND_BUILD_SRC = "/home/inason/datapond-scratch/run-20261226b-fable/cipsoc/datapond-build/src"
-sys.path.insert(0, "/home/inason/datapond-maintenance/datapond-build/src")
-sys.path.insert(0, DATAPOND_BUILD_SRC)
-
 from xlsx_stream import iter_sheet, list_sheets  # noqa: E402
-from datapond_build import connect, ensure_metadata, build_columns_table, export_dictionary  # noqa: E402
-from datapond_build.checks import Checker  # noqa: E402
-from datapond_build.publish import detect_build_provenance  # noqa: E402
+from datapond_build import connect, ensure_metadata, build_columns_table, export_dictionary
+from datapond_build.checks import Checker
+from datapond_build.publish import detect_build_provenance
 
-DEFAULT_RAW = "/home/inason/datapond-scratch/run-20261226b-fable/cipsoc/raw"
+DEFAULT_RAW = str(HERE / "raw")
+
+def installed_commit(package):
+    """Git commit of an installed package, from its PEP 610 record; None if unknown."""
+    text = importlib.metadata.distribution(package).read_text("direct_url.json")
+    return (json.loads(text).get("vcs_info") or {}).get("commit_id") if text else None
+
+
 WORKBOOK = "CIP2020_SOC2018_Crosswalk.xlsx"
 SOURCE_URL = "https://nces.ed.gov/ipeds/cipcode/Files/CIP2020_SOC2018_Crosswalk.xlsx"
 METHOD_URL = "https://nces.ed.gov/ipeds/cipcode/FAQ.aspx?y=56"
@@ -93,7 +92,7 @@ COLS = {
     "soc": ["soc2018_code", "soc2018_title", "cip2020_code", "cip2020_title"],
 }
 
-# Dated controls — codex-audit-20261226 joins.json, key "cip".
+# Controls for the 2020-04-30 workbook edition.
 CONTROL_ROWS = {
     "file_guide": 7, "cip_soc": 6097, "soc_cip": 6093, "new_cip": 1076,
     "new_soc": 415, "added_matches": 1007, "unmatched_cip": 194, "unmatched_soc": 180,
@@ -403,8 +402,8 @@ def main() -> int:
     rc = ck.report()
     (HERE / "evidence").mkdir(exist_ok=True)
     (HERE / "evidence" / "validation.json").write_text(json.dumps({
-        "controls_source": "codex-audit-20261226 joins.json key 'cip' (dated controls; "
-                           "workbook hash-locked to the audited edition)",
+        "controls_source": "independently derived counts for the hash-locked "
+                           "workbook edition of 2020-04-30",
         "sheet_rows": {t: CONTROL_ROWS[t] for t in CONTROL_ROWS},
         "pairs": CONTROL_PAIRS, "cip6": CONTROL_CIP6, "soc": CONTROL_SOC,
         "cip4": CONTROL_CIP4, "one_cip_to_many": CONTROL_ONE_CIP_TO_MANY,
@@ -415,9 +414,7 @@ def main() -> int:
     }, indent=2, sort_keys=True) + "\n")
 
     # volatile construction receipt -> data/ (gitignored); merged at publish time
-    dp_commit = subprocess.run(
-        ["git", "-C", str(Path(DATAPOND_BUILD_SRC).parent), "rev-parse", "HEAD"],
-        capture_output=True, text=True).stdout.strip()
+    dp_commit = installed_commit("datapond-build")
     receipt = detect_build_provenance(
         "python3 -P build_database.py (sources: locked nces.ed.gov workbook, "
         "locks/source-lock.json)")

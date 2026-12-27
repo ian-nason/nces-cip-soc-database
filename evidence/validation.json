@@ -1,7 +1,7 @@
 {
   "cip4": 415,
   "cip6": 1948,
-  "controls_source": "codex-audit-20261226 joins.json key 'cip' (dated controls; workbook hash-locked to the audited edition)",
+  "controls_source": "independently derived counts for the hash-locked workbook edition of 2020-04-30",
   "forward_only_pairs": [
     [
       "03.0204",

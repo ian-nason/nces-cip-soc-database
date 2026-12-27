@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Tested membership examples for nces-cip-soc (registry id ``nces-cip-soc``).
 
-Two coverage tests against live registry-pinned datasets, replaying the
-codex-audit-20261226 join SQL (joins.json keys ``dol-visas`` and ``onet``)
-verbatim, then the conservative mutual-pairs variant, with every exclusion
-reported:
+Two coverage tests against registry-pinned datasets, on all pairs and then on
+the conservative mutual pairs, with every exclusion reported:
 
 1. **FY2026 LCA membership** — how many FY2026 H-1B/H-1B1/E-3 Labor Condition
    Application rows carry a SOC code whose six-digit parent is matched by the
@@ -24,8 +22,10 @@ key). OFLC LCA ``soc_code`` values are employer/OFLC-entered and mix vintages
 and extensions; audit the unmatched codes (reported below) before interpreting
 coverage.
 
-Usage: python3 -P examples/run_examples.py [--db PATH] [--out PATH]
-Requires network access (httpfs range reads against the two pinned HF revisions).
+Usage: python examples/run_examples.py [--threads N] [--db PATH] [--out PATH]
+
+All three databases are read from Hugging Face at fixed revisions; only duckdb is
+required. The results are compared with results.json, or written to --out.
 """
 from __future__ import annotations
 
@@ -37,12 +37,14 @@ import duckdb
 
 HERE = Path(__file__).resolve().parent
 
+CROSSWALK_PIN = ("https://huggingface.co/datasets/Nason/nces-cip-soc-database/resolve/"
+                 "c8c44963ca870cc0b3901ca16583137840b9f68f/nces_cip_soc.duckdb")
 DOL_VISAS_PIN = ("https://huggingface.co/datasets/Nason/dol-visas-database/resolve/"
                  "5b96f242765dd923c4f82e9c407956fc6bc5e1ed/dol_visas.duckdb")
 ONET_PIN = ("https://huggingface.co/datasets/Nason/onet-database/resolve/"
             "59b76cfb8d16bc75c8089097329fa7cd3c145b1c/onet.duckdb")
 
-# Dated controls — codex-audit-20261226 joins.json.
+# Controls for these pinned revisions.
 CONTROL_LCA = {"rows": 553859, "rows_matched": 549513, "codes_matched": 780, "codes": 880}
 CONTROL_ONET = {"rows": 1016, "rows_matched": 825, "distinct_soc": 687}
 
@@ -58,17 +60,18 @@ ONET_SQL = ("select count(*),count(soc),count(distinct soc) from base.occupation
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--db", default=str(HERE.parent / "data" / "nces_cip_soc.duckdb"))
-    ap.add_argument("--out", default=str(HERE / "results.json"))
+    ap.add_argument("--db", default=CROSSWALK_PIN, help="local copy of the crosswalk database")
+    ap.add_argument("--threads", type=int)
+    ap.add_argument("--out", help="write results here instead of comparing with results.json")
     args = ap.parse_args()
 
-    con = duckdb.connect(args.db, read_only=True)
+    con = duckdb.connect(config={"threads": args.threads} if args.threads else {})
     con.execute("INSTALL httpfs; LOAD httpfs")
+    con.execute(f"ATTACH '{args.db}' AS crosswalk (READ_ONLY); USE crosswalk")
     con.execute("CREATE TEMP VIEW occupations_mutual AS "
                 "SELECT soc, soc2018_title FROM occupations WHERE n_cip_mutual > 0")
-    results: dict = {"crosswalk_db": args.db, "controls": {
-        "lca": CONTROL_LCA, "onet": CONTROL_ONET,
-        "source": "codex-audit-20261226 joins.json keys dol-visas / onet"}}
+    results: dict = {"crosswalk_db": CROSSWALK_PIN,
+                     "controls": {"lca": CONTROL_LCA, "onet": CONTROL_ONET}}
 
     # --- Example 1: FY2026 LCA membership (dol-visas pin 5b96f242) ----------
     con.execute(f"ATTACH '{DOL_VISAS_PIN}' AS base (READ_ONLY)")
@@ -128,8 +131,13 @@ def main() -> int:
         and onet["all_pairs"]["distinct_soc_covered"] == CONTROL_ONET["distinct_soc"]
     )
     results["controls_matched"] = ok
-    Path(args.out).write_text(json.dumps(results, indent=2) + "\n")
-    print(f"wrote {args.out}; controls_matched={ok}")
+    if args.out:
+        Path(args.out).write_text(json.dumps(results, indent=2) + "\n")
+    else:
+        same = results == json.loads((HERE / "results.json").read_text())
+        print(f"results {'match' if same else 'DIFFER FROM'} results.json")
+        ok = ok and same
+    print(f"controls_matched={results['controls_matched']}")
     for name, ex in (("LCA", lca), ("O*NET", onet)):
         print(f"  {name} all_pairs: {ex['all_pairs']}")
     return 0 if ok else 1

@@ -1,0 +1,16 @@
+[project]
+name = "nces-cip-soc-database"
+version = "1.0.0"
+description = "NCES CIP 2020 to SOC 2018 crosswalk as one DuckDB database"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb>=1.5,<1.6",
+    "openpyxl>=3.1",
+    "datapond-build @ git+https://github.com/datapond-db/datapond-build@5ea2387c40d65dde21bbd19f8104744bdf0ab3ad",  # 0.1.9
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
